@@ -25,7 +25,6 @@ namespace PersonelTakipApp.Data
             builder.Entity<Employee>().HasIndex(e => e.UserId).IsUnique();
             builder.Entity<Employee>().HasIndex(e => e.CorporateEmail).IsUnique();
 
-            // SQL Server'da çoklu silme çakışmasını önle
             builder.Entity<Employee>()
                 .HasOne(e => e.User)
                 .WithOne(u => u.Employee)

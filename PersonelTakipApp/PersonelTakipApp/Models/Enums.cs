@@ -2,24 +2,24 @@
 {
     public enum AccountStatus
     {
-        Pending = 0, // Onay bekliyor
-        Active = 1,  // Aktif
-        Passive = 2  // Pasif
+        Pending = 0, 
+        Active = 1,  
+        Passive = 2  
     }
 
     public enum LeaveType
     {
-        Annual = 1,  // Yıllık İzin
-        Sick = 2,    // Hastalık İzni
-        Excuse = 3,  // Mazeret İzni
-        Unpaid = 4   // Ücretsiz İzin
+        Annual = 1, 
+        Sick = 2,   
+        Excuse = 3,  
+        Unpaid = 4   
     }
 
     public enum LeaveStatus
     {
-        Pending = 0,   // Beklemede
-        Approved = 1,  // Onaylandı
-        Rejected = 2,  // Reddedildi
-        Cancelled = 3  // İptal Edildi
+        Pending = 0,  
+        Approved = 1, 
+        Rejected = 2,  
+        Cancelled = 3  
     }
 }

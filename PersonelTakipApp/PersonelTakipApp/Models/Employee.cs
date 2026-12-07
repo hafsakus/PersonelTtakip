@@ -33,7 +33,6 @@ namespace PersonelTakipApp.Models
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; }
 
-        // 1-N ilişki: 1 çalışanın birden fazla izin talebi olabilir
         public ICollection<LeaveRequest> LeaveRequests { get; set; } = new List<LeaveRequest>();
     }
 }

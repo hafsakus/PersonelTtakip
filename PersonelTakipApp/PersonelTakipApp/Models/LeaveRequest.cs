@@ -23,7 +23,6 @@ namespace PersonelTakipApp.Models
 
         public LeaveStatus Status { get; set; } = LeaveStatus.Pending;
 
-        // Karar verilene kadar boş (nullable) kalır
         public string? ReviewedByUserId { get; set; }
         public ApplicationUser? ReviewedByUser { get; set; }
 

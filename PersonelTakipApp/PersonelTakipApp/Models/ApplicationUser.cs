@@ -7,7 +7,7 @@ namespace PersonelTakipApp.Models
         public AccountStatus AccountStatus { get; set; } = AccountStatus.Pending;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-        // 1-1 ilişki: Her giriş hesabının en fazla 1 çalışan kartı olabilir
+        // Bi çslışanınen fazla 1 kartı var
         public Employee? Employee { get; set; }
     }
 }
