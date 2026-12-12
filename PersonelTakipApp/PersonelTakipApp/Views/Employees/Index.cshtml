@@ -1,0 +1,32 @@
+﻿@model IEnumerable<PersonelTakipApp.Models.Employee>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Personeller</h3>
+        <a asp-action="Create" class="btn btn-primary">Yeni Personel Ekle</a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Ad Soyad</th>
+                <th>Departman</th>
+                <th>Kurumsal E-posta</th>
+                <th>İşe Giriş Tarihi</th>
+                <th>Durum</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.FirstName @item.LastName</td>
+                    <td>@item.Department?.Name</td>
+                    <td>@item.CorporateEmail</td>
+                    <td>@item.HireDate.ToString("dd.MM.yyyy")</td>
+                    <td>@(item.IsActive ? "Aktif" : "Pasif")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

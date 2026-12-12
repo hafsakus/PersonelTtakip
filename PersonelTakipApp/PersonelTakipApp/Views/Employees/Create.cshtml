@@ -1,0 +1,61 @@
+﻿@model PersonelTakipApp.Models.Employee
+
+<div class="container mt-4">
+    <h3>Yeni Personel Ekle</h3>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="UserId" class="form-label">Kullanıcı Hesabı</label>
+                    <select asp-for="UserId" asp-items="ViewBag.Users" class="form-select" required>
+                        <option value="">-- Hesap Seçiniz --</option>
+                    </select>
+                    <span asp-validation-for="UserId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DepartmentId" class="form-label">Departman</label>
+                    <select asp-for="DepartmentId" asp-items="ViewBag.Departments" class="form-select" required>
+                        <option value="">-- Departman Seçiniz --</option>
+                    </select>
+                    <span asp-validation-for="DepartmentId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FirstName" class="form-label">Ad</label>
+                    <input asp-for="FirstName" class="form-control" required />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="LastName" class="form-label">Soyad</label>
+                    <input asp-for="LastName" class="form-control" required />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CorporateEmail" class="form-label">Kurumsal E-posta</label>
+                    <input asp-for="CorporateEmail" type="email" class="form-control" required />
+                    <span asp-validation-for="CorporateEmail" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="HireDate" class="form-label">İşe Giriş Tarihi</label>
+                    <input asp-for="HireDate" type="date" class="form-control" required />
+                    <span asp-validation-for="HireDate" class="text-danger"></span>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input asp-for="IsActive" class="form-check-input" checked />
+                    <label asp-for="IsActive" class="form-check-label">Aktif Personel</label>
+                </div>
+
+                <button type="submit" class="btn btn-success">Kaydet</button>
+                <a asp-action="Index" class="btn btn-secondary">İptal</a>
+            </form>
+        </div>
+    </div>
+</div>
