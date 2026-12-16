@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using PersonelTakipApp.Data;
 using PersonelTakipApp.Models;
 
 namespace PersonelTakipApp.Controllers
@@ -7,18 +9,27 @@ namespace PersonelTakipApp.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly ApplicationDbContext _context;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger, ApplicationDbContext context)
         {
             _logger = logger;
+            _context = context;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
+            if (User.Identity?.IsAuthenticated == true && User.IsInRole("Yonetici"))
+            {
+                ViewBag.ActiveEmployees = await _context.Employees.CountAsync(e => e.IsActive);
+                ViewBag.ActiveDepartments = await _context.Departments.CountAsync(d => d.IsActive);
+                ViewBag.PendingLeaves = await _context.LeaveRequests.CountAsync(l => l.Status == LeaveStatus.Pending);
+            }
+
             return View();
         }
 
-        public IActionResult Privacy()
+        public IActionResult AccessDenied()
         {
             return View();
         }
