@@ -16,20 +16,17 @@ namespace PersonelTtakip.Controllers
             _context = context;
         }
 
-        // Departman Listeleme
         public async Task<IActionResult> Index()
         {
             var departments = await _context.Departments.ToListAsync();
             return View(departments);
         }
 
-        // Yeni Departman Formu (GET)
         public IActionResult Create()
         {
             return View();
         }
 
-        // Yeni Departman Kaydetme (POST)
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Department department)
