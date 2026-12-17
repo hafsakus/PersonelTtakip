@@ -24,6 +24,18 @@ namespace PersonelTakipApp.Controllers
                 ViewBag.ActiveEmployees = await _context.Employees.CountAsync(e => e.IsActive);
                 ViewBag.ActiveDepartments = await _context.Departments.CountAsync(d => d.IsActive);
                 ViewBag.PendingLeaves = await _context.LeaveRequests.CountAsync(l => l.Status == LeaveStatus.Pending);
+
+                ViewBag.RecentLeaves = await _context.LeaveRequests
+                    .Include(l => l.Employee)
+                    .ThenInclude(e => e!.Department)
+                    .OrderByDescending(l => l.Id)
+                    .Take(5)
+                    .ToListAsync();
+
+                ViewBag.RecentLogs = await _context.AuditLogs
+                    .OrderByDescending(a => a.CreatedAt)
+                    .Take(5)
+                    .ToListAsync();
             }
 
             return View();

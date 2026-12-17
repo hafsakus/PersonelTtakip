@@ -1,22 +1,43 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
-  margin-bottom: 60px;
+    background-color: #f1f5f9;
+}
+
+.navbar-corporate {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+    .navbar-corporate .nav-link,
+    .navbar-corporate .btn-link {
+        color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+        .navbar-corporate .nav-link:hover,
+        .navbar-corporate .btn-link:hover {
+            color: #ffffff !important;
+        }
+
+.hero-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+}
+
+.dashboard-card {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 .5rem 1rem rgba(15, 23, 42, .1) !important;
+    }
+
+.icon-box {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.table {
+    background-color: #ffffff;
 }
